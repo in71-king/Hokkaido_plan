@@ -37,10 +37,23 @@ import {
 } from "lucide-react";
 
 type PlanKey = "biei" | "otaru";
-type RyokanKey = "takinoya" | "noguchi" | "hanayura" | "takimotokan";
+type RyokanKey = "takinoya" | "noguchi" | "hanayura" | "takimotokan" | "suizantei" | "furukawa" | "shogetsu" | "chalet";
+type OnsenRegion = "noboribetsu" | "jozankei";
+const regionKeys: Record<OnsenRegion,RyokanKey[]> = {noboribetsu:["takinoya","noguchi","hanayura","takimotokan"],jozankei:["furukawa","chalet","suizantei","shogetsu"]};
+const regionNames = {noboribetsu:"노보리베츠",jozankei:"조잔케이"};
+const ryokanOfficial: Partial<Record<RyokanKey,string>> = {
+  suizantei:"https://jozankei.jp/kr/hotel/suizantei/",
+  furukawa:"https://jozankei.jp/kr/oneday/furukawa/",
+  shogetsu:"https://jozankei.jp/kr/hotel/shougetsu-g/",
+  chalet:"https://chaletivy.com/jozankei/",
+};
 type RatingKey = "snow" | "quiet" | "onsen" | "room" | "food" | "access";
 
 const agodaProperties: Record<string, string> = {
+  "Jozankei Dai-ichi Hotel Suizantei":"https://www.agoda.com/ko-kr/jozankei-dai-ichi-hotel-suizantei-h9066263/hotel/sapporo-jp.html",
+  "Nukumorino-Yado Furukawa":"https://www.agoda.com/ko-kr/nukumorino-yado-furukawa/hotel/sapporo-jp.html",
+  "Shogetsu Grand Hotel":"https://www.agoda.com/ko-kr/shogetsu-grand-hotel/hotel/sapporo-jp.html",
+  "Chalet Ivy Jozankei":"https://www.agoda.com/ko-kr/chalet-ivy-jozankei-h13349855/hotel/sapporo-jp.html",
   "Takinoya Noboribetsu":
     "https://www.agoda.com/ko-kr/takinoya/hotel/noboribetsu-jp.html",
   "Bourou Noguchi Noboribetsu":
@@ -69,7 +82,10 @@ const daysBetween = (a: string, b: string) =>
 const shortDate = (date: string) => "1." + Number(date.slice(-2));
 const dateLabel = (date: string) => shortDate(date) + " " +
   ["SUN","MON","TUE","WED","THU","FRI","SAT"][new Date(date).getUTCDay()];
-const tourUrl = "https://www.klook.com/activity/210810-sapporo-biei-shirogane-blue-pond-winter-illumination-tour/";
+const tourUrl = "https://www.klook.com/ko/activity/79418-japan-hokkaido-biei-furano-bus-tour/";
+const nightTourUrl = "https://www.klook.com/ko/activity/250230-11am-departure-biei-furano-day-to-night-tour-blue-pond-ningle/";
+const jozankeiAccess = "https://jozankei.jp/kr/access/";
+const yukitouro = "https://jozankei.jp/en/event/yukitouro2027/";
 const agodaSearch = (
   name: string,
   _city: string,
@@ -78,6 +94,7 @@ const agodaSearch = (
 ) =>
   `${agodaProperties[name]}?checkIn=${checkIn}&checkOut=${checkOut}&los=${daysBetween(checkIn, checkOut)}&rooms=1&adults=3&children=0`;
 const blogReviews: Record<string, string> = {
+  "누쿠모리노 야도 후루카와": "https://blog.naver.com/uiland_travel/224431287820",
   "Takinoya Noboribetsu": "https://blog.naver.com/kiha16/224071595642",
   "Bourou Noguchi Noboribetsu":
     "https://blog.naver.com/key_collector/224335015552",
@@ -191,7 +208,7 @@ const sharedDays = {
       },
       "삿포로에서 저녁": {
         description:
-          "저녁 식사 뒤 체력이 남으면 스스키노 네온 거리를 산책하세요. 얼음축제는 2월 개최로 이번 일정에는 없습니다.",
+          "저녁 식사 뒤 체력이 남으면 스스키노의 네온 거리와 겨울 도심 풍경을 가볍게 산책하세요.",
         map: googleMap("Susukino Crossing Sapporo"),
       },
       "나카지마공원 Snowfish": {
@@ -259,35 +276,21 @@ const day2 = {
     intensity: "높음",
     icon: BusFront,
     booking: tourUrl,
-    bookingLabel: "Klook 한국어 지원 가이드 · 겨울 라이트업 투어",
+    bookingLabel: "Klook 인디고트래블 · 한국인 가이드 동행",
+    alternateBooking: nightTourUrl,
     bookingRequired: true,
     review: blogReviews["비에이 겨울투어"],
     blocks: [
-      ["10:30 전후", "삿포로 출발", "연결된 Klook 상품 예시 · 비에이까지 약 2.5–3시간"],
-      [
-        "오후",
-        "패치워크로드 · 크리스마스트리",
-        "차창과 지정 포인트에서 광활한 설원 감상",
-      ],
-      ["점심", "이동 중 또는 현지", "투어별 포함 여부 확인"],
-      [
-        "오후",
-        "청의호수 · 흰수염폭포",
-        "빙결·적설 상태에 따라 색감과 동선 변동",
-      ],
-      [
-        "늦은 오후",
-        "사계채의 언덕 또는 후라노",
-        "설경 체험지 · 투어별 코스 상이",
-      ],
-      [
-        "해질 무렵",
-        "닝구르테라스 또는 라이트업",
-        "운영·기상에 따라 대체될 수 있음",
-      ],
-      ["21:40 전후", "삿포로 귀환", "복귀 약 2–2.5시간 · 상품에 따라 다름"],
+      ["07:40", "삿포로역 북광장 미팅", "인디고트래블 · 한국인 가이드 · 왕복 버스"],
+      ["10:30", "패치워크로드", "차창에서 설원 감상"],
+      ["10:40", "비에이역 점심", "준페이 예약 옵션 · 식사 별도"],
+      ["12:15", "크리스마스트리", "눈 덮인 언덕 사진"],
+      ["13:00", "탁신관", "비에이 풍경 사진 갤러리"],
+      ["13:50", "사계채의 언덕", "설원 감상"],
+      ["14:40", "흰수염폭포", "폭포와 눈 덮인 계곡"],
+      ["18:00–18:30", "삿포로 귀환", "교통·기상에 따라 변경"],
     ],
-    note: "대표 코스 예시이며 실제 방문지·시간은 예약 상품에 따라 다릅니다. 청의호수 1월 조명은 17–21시. 한국어 지원 여부와 선택 날짜의 출발 여부를 예약 전 확인하세요.",
+    note: "한국인 가이드 포함이 명시된 인디고트래블 상품의 대표 겨울 일정입니다. 청의호수·닝구르테라스 야경이 중요하면 아래 흰그림자투어(한국어 안내, 11시 출발·약 10.5시간)를 선택하세요. 두 상품 모두 여행일 출발 여부와 실제 코스를 예약 전 확인하세요.",
   },
   otaru: {
     title: "삿포로 → 오타루 → 삿포로",
@@ -332,16 +335,55 @@ const day2 = {
       },
       "오타루 블루 카날": {
         description:
-          "눈빛거리 축제 대신 운하를 푸른 조명으로 물들이는 겨울 블루 카날을 감상합니다. 가스등과 눈 덮인 창고가 어우러집니다.",
+          "운하를 푸른 조명으로 물들이는 겨울 블루 카날을 감상합니다. 가스등과 눈 덮인 창고가 어우러집니다.",
         map: googleMap("Otaru Canal"),
         official: "https://otaru.gr.jp/citizen/winter-bluecanal-2026",
       },
     },
-    note: "1월 하순 일몰은 약 16:30입니다. 눈빛거리(2/6–13)는 불참이지만 블루 카날과 가스등 야경을 천천히 즐기세요.",
+    note: "1월 하순 일몰은 약 16:30입니다. 블루 카날과 가스등 야경을 천천히 즐기세요.",
   },
 };
 
+const jozankeiDays = {
+  arrival: {
+    ...sharedDays.day3,
+    title: "삿포로 → 조잔케이",
+    subtitle: "계곡 설경과 조용한 온천 마을",
+    blocks: [
+      ["아침", "느긋한 조식 · 체크아웃", "큰 짐은 호텔 보관 후 이동"],
+      ["11:00 전후", "삿포로 맥주박물관", "유료 관람·시음 · 징기스칸 점심 선택"],
+      ["13:30 전후", "조잔케이행 버스", "삿포로역 직행 카파라이너 약 60분(예약) 또는 지하철·버스 약 70분"],
+      ["15:00–16:00", "료칸 체크인", "설경 노천온천 · 가이세키 · 휴식"],
+      ["18:00–21:30 선택", "New Yukitouro 2027", "1/20–2/28 · 숙박객 초대권으로 신사 야간 관람 가능"],
+    ],
+    details: {
+      ...sharedDays.day3.details,
+      "조잔케이행 버스": {description:"삿포로역 호쿠렌빌딩 앞 27번 정류장 직행편은 사전 예약제입니다. 료칸 송영버스도 숙소별 사전 확인하세요.",map:googleMap("Hokuren Building Sapporo"),official:jozankeiAccess},
+      "New Yukitouro 2027": {description:"조잔케이 신사와 온천 거리의 새로운 겨울 조명 행사. 신사 구역은 숙박객 전용으로 숙소에서 초대권을 받아야 합니다. 마지막 입장 21:15, 악천후 시 취소 가능. 가이세키 시간과 겹치면 생략하세요.",map:googleMap("Jozankei Shrine"),official:yukitouro},
+    },
+    note:"온천 휴식 우선. 야간 조명은 선택입니다. 삿포로 출발 버스와 료칸 송영은 미리 예약하세요.",
+  },
+  departure: {
+    ...sharedDays.day4,
+    title:"조잔케이 → 신치토세공항",
+    blocks:[
+      ["아침","료칸 조식 · 오전 온천","체크아웃 전 여유로운 휴식"],
+      ["선택","조잔 원천공원 산책","온천가 짧은 산책 · 후타미 현수교 겨울 통행 정지"],
+      ["항공편 4–5시간 전","공항 이동","버스→삿포로역→JR 약 100–120분 + 환승 및 적설 여유"],
+      ["출국","신치토세공항","국제선 출발 2–3시간 전 도착 권장"],
+    ],
+    details:{
+      "조잔 원천공원 산책":{description:"온천수와 족욕 시설이 있는 온천 마을 공원. 개방 및 노면 상태가 좋을 때만 짧게 산책하세요.",map:googleMap("Jozankei Gensen Park"),official:"https://jozankei.jp/kr/spot/104/"},
+      "공항 이동":{description:"카파라이너 또는 노선버스 후 삿포로역에서 쾌속 에어포트로 환승. 마코마나이역 경유 공항버스도 가능하나 시간이 더 걸릴 수 있습니다.",official:jozankeiAccess},
+    },
+    note:"조잔케이는 공항 직행 JR이 없습니다. 오전 항공편이라면 산책을 생략하고 일찍 출발하세요.",
+  },
+};
 const ratings: Record<RyokanKey, Record<RatingKey, number>> = {
+  furukawa: {snow:5,quiet:5,onsen:5,room:4,food:5,access:5},
+  suizantei: {snow:5,quiet:4,onsen:5,room:5,food:5,access:4},
+  shogetsu: {snow:5,quiet:4,onsen:4,room:4,food:5,access:5},
+  chalet: {snow:5,quiet:5,onsen:5,room:5,food:5,access:4},
   takinoya: { snow: 5, quiet: 5, onsen: 5, room: 5, food: 5, access: 4 },
   noguchi: { snow: 4, quiet: 5, onsen: 5, room: 5, food: 4, access: 3 },
   hanayura: { snow: 4, quiet: 4, onsen: 4, room: 4, food: 4, access: 4 },
@@ -400,6 +442,10 @@ const ryokans: Record<
     price: "중",
     agoda: "Dai-ichi Takimotokan",
   },
+  furukawa:{name:"누쿠모리노 야도 후루카와",jp:"ぬくもりの宿 ふる川",tag:"전통 감성 추천",intro:"나무의 온기와 고즈넉한 민예풍 공간, 노천탕과 가족탕을 갖춘 전통 료칸. 온천 마을 중심에서 조용히 쉬기 좋습니다.",best:"정겨운 일본 전통 료칸과 설경을 원할 때",price:"고가",agoda:"Nukumorino-Yado Furukawa"},
+  suizantei:{name:"다이이치 호텔 스이잔테이",jp:"定山渓第一寶亭留 翠山亭",tag:"온천·객실 추천",intro:"독자적인 세 원천, 별채 모리노 온천과 일부 전용 노천탕·히노키탕 객실. 가이세키와 온천 중심 휴식에 적합합니다.",best:"온천을 다양하게 즐기고 넓은 객실을 원할 때",price:"고가",agoda:"Jozankei Dai-ichi Hotel Suizantei"},
+  shogetsu:{name:"쇼게츠 그랜드 호텔",jp:"章月グランドホテル",tag:"계곡 전망",intro:"1934년 창업. 전 객실과 대욕장·노천탕이 계곡을 향하고 제철 가이세키가 강점입니다.",best:"객실과 온천에서 겨울 계곡을 감상하고 싶을 때",price:"중상",agoda:"Shogetsu Grand Hotel"},
+  chalet:{name:"샬레 아이비 조잔케이",jp:"シャレーアイビー定山渓",tag:"최상급 럭셔리",intro:"26개 스위트 전 객실에 천연온천이 있는 고급 료칸형 호텔. 설경 전망, 대욕장·노천탕, 제철 가이세키와 모던한 디자인이 강점입니다.",best:"객실 프라이버시와 최고급 휴식 · 성인 3인 엑스트라베드 가능 객실",price:"최고가",agoda:"Chalet Ivy Jozankei"},
 };
 
 const sapporoHotels = [
@@ -552,6 +598,7 @@ function DayCard({
             <ExternalLink size={15} />
           </a>
         )}
+        {day.alternateBooking && <a className="tour-link" href={day.alternateBooking} target="_blank" rel="noreferrer"><MoonStar size={17}/><span><strong>대안 · 흰그림자투어 한국어 가이드 야경 코스</strong><small>11:00 출발 · 약 10시간 30분 · 청의호수·닝구르테라스 조명</small></span><ExternalLink size={15}/></a>}
         {day.review && (
           <a
             className="day-review-link"
@@ -580,11 +627,15 @@ export default function Home() {
   const nights = daysBetween(start, end);
   const both = nights === 4;
   const ryokanIn = addDays(end, -1);
-  const itinerary = [sharedDays.day1, day2[plan], ...(both ? [day2[plan === "biei" ? "otaru" : "biei"]] : []), sharedDays.day3, sharedDays.day4]
+  const [region,setRegion] = useState<OnsenRegion>("noboribetsu");
+  const [regionSelection,setRegionSelection] = useState<Record<OnsenRegion,RyokanKey>>({noboribetsu:"takinoya",jozankei:"furukawa"});
+  const ryokan = regionSelection[region];
+  const setRyokan = (key:RyokanKey) => setRegionSelection(prev=>({...prev,[region]:key}));
+  const activeKeys = regionKeys[region];
+  const itinerary = [sharedDays.day1, day2[plan], ...(both ? [day2[plan === "biei" ? "otaru" : "biei"]] : []), ...(region === "jozankei" ? [jozankeiDays.arrival,jozankeiDays.departure] : [sharedDays.day3, sharedDays.day4])]
     .map((day, i) => ({...day, date: dateLabel(addDays(start,i)), number: i+1}));
   const changeStart = (date: string) => { setStart(date); if (date === dates[1]) setEnd(dates[4]); };
   const changeEnd = (date: string) => { setEnd(date); if (date === dates[3]) setStart(dates[0]); };
-  const [ryokan, setRyokan] = useState<RyokanKey>("takinoya");
   const selected = useMemo(() => ryokans[ryokan], [ryokan]);
   const goRyokan = () =>
     document.getElementById("ryokan")?.scrollIntoView({ behavior: "smooth" });
@@ -601,35 +652,6 @@ export default function Home() {
           <span>성인 3명</span>
         </div>
       </header>
-      <aside className="festival-alert" aria-label="2027 겨울 축제 일정">
-        <div className="wrap festival-alert-inner">
-          <div className="festival-alert-title">
-            <Sparkles size={18} />
-            <span>이번 휴가의 핵심</span>
-          </div>
-          <a
-            href="https://www.sapporo.travel/ko/event/event-list/sapporo_snow_festival/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <strong>삿포로 눈축제</strong>
-            <span>2027.2.4–2.11</span>
-              <Badge>여행 기간 외</Badge>
-          </a>
-          <a
-            href="https://www.sapporo.travel/ko/event/event-list/otaru-snow-light-path/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <strong>오타루 눈빛거리</strong>
-            <span>2027.2.6–2.13</span>
-            <Badge>여행 기간 외</Badge>
-          </a>
-          <p>
-            1월 19–23일에는 두 축제 모두 열리지 않습니다. 대신 삿포로 화이트 일루미네이션과 오타루 블루 카날을 즐길 수 있습니다.
-          </p>
-        </div>
-      </aside>
       <section id="top" className="hero wrap">
         <div className="hero-copy">
           <p className="eyebrow">WINTER JOURNEY PLANNER</p>
@@ -653,7 +675,7 @@ export default function Home() {
               {i === 2 && <small>여행</small>}
             </div>)}
           </div>
-          <div className="calendar-summary">삿포로 {shortDate(start)}–{shortDate(ryokanIn)} ({nights-1}박) · 노보리베츠 {shortDate(ryokanIn)}–{shortDate(end)} (1박)</div>
+          <div className="calendar-summary">삿포로 {shortDate(start)}–{shortDate(ryokanIn)} ({nights-1}박) · {regionNames[region]} {shortDate(ryokanIn)}–{shortDate(end)} (1박)</div>
           <div className="calendar-summary">{both ? "비에이와 오타루 모두 포함 · 아래에서 방문 순서를 선택" : "비에이 또는 오타루 중 한 곳 선택"}</div>
         </div>
         <div className="plan-switch" role="tablist" aria-label="여행안 선택">
@@ -695,6 +717,14 @@ export default function Home() {
             );
           })}
         </div>
+        <div className="onsen-selector calendar-panel">
+          <div className="calendar-heading"><div><p className="eyebrow">ONSEN DESTINATION</p><h2>마지막 밤의 온천 지역</h2></div><strong>{regionNames[region]} · {selected.name}</strong></div>
+          <div className="onsen-options" role="group" aria-label="온천 지역 선택">
+            <button aria-pressed={region==="noboribetsu"} onClick={()=>setRegion("noboribetsu")}><Bath size={20}/><strong>노보리베츠</strong><span>유황천 · 지옥계곡 · JR+버스 약 90분</span></button>
+            <button aria-pressed={region==="jozankei"} onClick={()=>setRegion("jozankei")}><MountainSnow size={20}/><strong>조잔케이</strong><span>계곡 설경 · 겨울 조명 · 삿포로 직행버스 약 60분</span></button>
+          </div>
+          <p>{region==="jozankei"?"삿포로 접근이 편하고 계곡 속 설경과 여유에 강점. 공항 이동은 환승이 필요합니다.":"다양한 온천수와 화산 풍경이 강점. 공항 이동 동선도 비교적 짧습니다."}</p>
+        </div>
         <div className="current-choice">
           <div>
             <span className="pulse-dot" />
@@ -707,7 +737,7 @@ export default function Home() {
       <section className="wrap section snow-section">
         <div className="section-head"><div><p className="eyebrow">SNOW OUTLOOK · 2026.12.20</p><h2>1월 설경, 기대해도 될까?</h2></div><p>기상청 관측 기준 · 여행 당일 예보가 아닙니다.</p></div>
         <div className="snow-panel">
-          <p><strong>비에이·후라노와 오타루는 설경을 기대할 만합니다.</strong> 12월 20일 기준 이미 평년 수준 이상의 눈이 쌓인 곳이 많습니다. 노보리베츠는 적설 편차가 커 료칸 설경은 확신하기 어렵습니다.</p>
+          <p><strong>비에이·후라노와 오타루는 설경을 기대할 만합니다.</strong> 12월 20일 기준 이미 평년 수준 이상의 눈이 쌓인 곳이 많습니다. 노보리베츠는 적설 편차가 커 료칸 설경은 확신하기 어렵습니다. 조잔케이는 산간 계곡형 온천이라 설경을 중시할 때 비교할 만합니다.</p>
           <div className="table-shell"><Table><TableHeader><TableRow><TableHead>지역</TableHead><TableHead>12/20 적설</TableHead><TableHead>같은 날 평년</TableHead><TableHead>1/21 평년</TableHead></TableRow></TableHeader><TableBody>
           {([["삿포로",23,24,58],["오타루",34,31,75],["비에이",34,32,52],["후라노",37,29,51],["노보리베츠",0,10,39]] as const).map(([name,actual,normal,jan])=><TableRow key={name}><TableCell>{name}</TableCell><TableCell>{actual} cm</TableCell><TableCell>{normal} cm</TableCell><TableCell>{jan} cm</TableCell></TableRow>)}
           </TableBody></Table></div>
@@ -725,7 +755,7 @@ export default function Home() {
         </div>
         <Accordion
           type="multiple"
-          key={start+end+plan}
+          key={start+end+plan+region}
           defaultValue={itinerary.slice(1,-1).map(day=>day.date)}
           className="timeline"
         >
@@ -736,13 +766,13 @@ export default function Home() {
         <div className="wrap">
           <div className="section-head light">
             <div>
-              <p className="eyebrow">NOBORIBETSU · NIGHT {nights}</p>
+              <p className="eyebrow">{region === "jozankei" ? "JOZANKEI" : "NOBORIBETSU"} · NIGHT {nights}</p>
               <h2>하룻밤의 결을 고르세요</h2>
             </div>
             <p>카드를 선택하면 DAY {nights} 일정에 바로 반영됩니다.</p>
           </div>
           <div className="ryokan-grid">
-            {(Object.keys(ryokans) as RyokanKey[]).map((key) => {
+            {activeKeys.map((key) => {
               const r = ryokans[key];
               return (
                 <Card
@@ -787,14 +817,8 @@ export default function Home() {
                     >
                       Agoda 가격·객실 확인 <ExternalLink size={14} />
                     </a>
-                    <a
-                      href={naverReview(`2026 노보리베츠 ${r.name} 후기`)}
-                      target="_blank"
-                      rel="noreferrer"
-                      onClick={(e) => e.stopPropagation()}
-                    >
-                      한국 후기 <ExternalLink size={14} />
-                    </a>
+                    {naverReview(r.name) && <a href={naverReview(r.name)} target="_blank" rel="noreferrer" onClick={(e)=>e.stopPropagation()}>한국 블로그 후기 <ExternalLink size={14}/></a>}
+                    {ryokanOfficial[key] && <a href={ryokanOfficial[key]} target="_blank" rel="noreferrer" onClick={(e)=>e.stopPropagation()}>공식 숙소 안내 <ExternalLink size={14}/></a>}
                   </div>
                 </Card>
               );
@@ -812,9 +836,9 @@ export default function Home() {
         <div className="section-head">
           <div>
             <p className="eyebrow">RYOKAN MATRIX</p>
-            <h2>료칸 한눈 비교</h2>
+            <h2>{regionNames[region]} 료칸 한눈 비교</h2>
           </div>
-          <p>이 여행의 핵심인 설경·온천·고즈넉함을 우선해 보세요.</p>
+          <p>설경·온천·고즈넉함을 우선한 여행 계획용 상대 평가입니다.</p>
         </div>
         <div className="table-shell">
           <Table>
@@ -826,11 +850,11 @@ export default function Home() {
                 <TableHead>고즈넉함</TableHead>
                 <TableHead>객실</TableHead>
                 <TableHead>음식</TableHead>
-                <TableHead>지옥계곡</TableHead>
+                <TableHead>{region==="jozankei" ? "온천가 접근" : "지옥계곡"}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
-              {(Object.keys(ryokans) as RyokanKey[]).map((key) => (
+              {activeKeys.map((key) => (
                 <TableRow
                   key={key}
                   className={key === ryokan ? "row-selected" : ""}
@@ -976,7 +1000,7 @@ export default function Home() {
           <ul>
             <li>1월 압설·블랙아이스 위험</li>
             <li>적설로 시내 주차와 교통 불편</li>
-            <li>삿포로–오타루–노보리베츠 JR·버스 연결 양호</li>
+            <li>삿포로–오타루 JR, 노보리베츠 JR·버스, 조잔케이 직행버스 이용 가능</li>
             <li>비에이는 겨울 원데이 버스투어 이용 가능</li>
             <li>맥주박물관 시음 시 운전 불가</li>
           </ul>
@@ -991,7 +1015,7 @@ export default function Home() {
           <p className="eyebrow">SAPPORO · NIGHT 1–{nights-1}</p>
           <h2>삿포로역 주변 숙소</h2>
           <p>
-            공항·오타루·노보리베츠 이동을 위해 역 도보권을 기본 위치로
+            공항·오타루·온천 지역 이동을 위해 역 도보권을 기본 위치로
             추천합니다.
           </p>
           <div className="hotel-list">
@@ -1031,7 +1055,7 @@ export default function Home() {
       <section className="wrap references">
         <p className="eyebrow">PLACES & REVIEWS</p>
         <h2>장소별 참고 링크</h2>
-        <p className="subtle">한국 후기 링크는 기존에 조사한 개별 네이버 블로그 글입니다. 외부 접근 제한으로 이번 수정에서 본문을 다시 확인하지 못했습니다.</p>
+        <p className="subtle">한국 블로그 후기는 개별 글로 연결됩니다. 새 조잔케이 후보 중 개별 후기를 확인하지 못한 숙소는 공식 숙소 안내를 연결했습니다.</p>
         <div className="reference-grid">
           {[
             [
@@ -1058,12 +1082,12 @@ export default function Home() {
               "https://sapporo-bier-garten.jp/other/museum/",
               "2026 삿포로 맥주박물관 후기",
             ],
-            [
+            ...(region==="jozankei" ? [["조잔케이 겨울 조명","1/20–2/28 · 숙박객 신사 야간 관람",yukitouro,""],["조잔케이 교통","삿포로 직행버스·공항 환승",jozankeiAccess,""],["조잔 원천공원","온천가 가벼운 산책","https://jozankei.jp/kr/spot/104/",""]] : [[
               "노보리베츠 지옥계곡",
               "귀국일 짧은 설경 산책",
               "https://noboribetsu-spa.jp/en/spot/spot0034/",
               "2026 노보리베츠 지옥계곡 겨울 후기",
-            ],
+            ]]),
           ].map((x) => (
             <article key={x[0]}>
               <div>
