@@ -37,9 +37,9 @@ import {
 } from "lucide-react";
 
 type PlanKey = "biei" | "otaru";
-type RyokanKey = "takinoya" | "noguchi" | "hanayura" | "takimotokan" | "suizantei" | "furukawa" | "shogetsu" | "chalet" | "yuraku" | "mori" | "shiraito" | "shikishima" | "suirei";
+type RyokanKey = "takinoya" | "noguchi" | "hanayura" | "takimotokan" | "suizantei" | "furukawa" | "shogetsu" | "chalet" | "yuraku" | "mori" | "shiraito" | "shikishima" | "suirei" | "milione" | "view" | "exclamation";
 type OnsenRegion = "noboribetsu" | "jozankei";
-const regionKeys: Record<OnsenRegion,RyokanKey[]> = {noboribetsu:["takinoya","noguchi","hanayura","takimotokan"],jozankei:["shiraito"]};
+const regionKeys: Record<OnsenRegion,RyokanKey[]> = {noboribetsu:["takinoya","noguchi","hanayura","takimotokan"],jozankei:["milione","exclamation","view","shiraito"]};
 const regionNames = {noboribetsu:"노보리베츠",jozankei:"조잔케이"};
 const ryokanOfficial: Partial<Record<RyokanKey,string>> = {
   suizantei:"https://jozankei.jp/kr/hotel/suizantei/",
@@ -49,6 +49,9 @@ const ryokanOfficial: Partial<Record<RyokanKey,string>> = {
   yuraku:"https://jozankei.jp/kr/hotel/yurakusoan/",
   mori:"https://jozankei.jp/kr/hotel/mori-no-uta/",
   shiraito:"https://jozankei.com/",
+  milione:"https://www.milione.jp/ko/",
+  view:"https://en.jozankeiview.com/spa/",
+  exclamation:"https://www.kyuujitsu.com/facility/excl-hotel/",
   shikishima:"https://jozankei.jp/kr/hotel/shikishima-bettei/",
 };
 type RatingKey = "snow" | "quiet" | "onsen" | "room" | "food" | "access";
@@ -57,6 +60,9 @@ const agodaProperties: Record<string, string> = {
   "Yuraku Soan":"https://www.agoda.com/ko-kr/jozankei-yuraku-soan-kyoritsu-resort-h36834526/hotel/sapporo-jp.html",
   "Mori no Uta":"https://www.agoda.com/ko-kr/jozankei-tsuruga-resort-spa-mori-no-uta/hotel/sapporo-jp.html",
   "Yukyu no Yado Shiraito":"https://www.agoda.com/ko-kr/jozankei-onsen-yukyu-no-yado-shiraito-h93781389/hotel/sapporo-jp.html",
+  "Jozankei Manseikaku Hotel Milione":"https://www.agoda.com/ko-kr/jozankei-manseikaku-hotel-milione/hotel/sapporo-jp.html",
+  "Jozankei View Hotel":"https://www.agoda.com/ko-kr/jozankei-view-hotel/hotel/sapporo-jp.html",
+  "Exclamation Hotel":"https://www.agoda.com/ko-kr/exclamation-hotel/hotel/sapporo-jp.html",
   "Shikishima Jozankei Bettei":"https://www.agoda.com/oishiiyado-shikishima-jozankei-bettei/hotel/default-city-km.html",
   "Executive Suite Suirei":"https://www.agoda.com/ko-kr/h59854749/hotel/sapporo-jp.html",
   "Jozankei Dai-ichi Hotel Suizantei":"https://www.agoda.com/ko-kr/jozankei-dai-ichi-hotel-suizantei-h9066263/hotel/sapporo-jp.html",
@@ -393,6 +399,9 @@ const ratings: Record<RyokanKey, Record<RatingKey, number>> = {
   yuraku:{snow:5,quiet:4,onsen:5,room:5,food:5,access:4},
   mori:{snow:5,quiet:4,onsen:4,room:4,food:4,access:4},
   shiraito:{snow:4,quiet:5,onsen:4,room:3,food:4,access:4},
+  milione:{snow:4,quiet:3,onsen:4,room:4,food:4,access:5},
+  view:{snow:5,quiet:2,onsen:5,room:3,food:4,access:4},
+  exclamation:{snow:4,quiet:4,onsen:4,room:5,food:4,access:4},
   shikishima:{snow:5,quiet:5,onsen:4,room:4,food:5,access:4},
   suirei:{snow:5,quiet:4,onsen:4,room:5,food:5,access:4},
   furukawa: {snow:5,quiet:5,onsen:5,room:4,food:5,access:5},
@@ -464,6 +473,9 @@ const ryokans: Record<
   yuraku:{name:"조잔케이 유라쿠 소안",jp:"定山渓 ゆらく草庵",tag:"전용 온천 추천",intro:"전 객실 천연온천 욕조, 다다미 복도, 노천탕과 무료 대절탕 4곳. 현대적인 일본 료칸에서 설경과 식사를 즐기기 좋습니다.",best:"가족 3명이 넓은 트리플 객실과 온천을 함께 즐길 때",price:"고가",agoda:"Yuraku Soan"},
   mori:{name:"츠루가 리조트 모리노우타",jp:"定山渓鶴雅リゾートスパ 森の謌",tag:"숲속 휴양",intro:"숲을 주제로 한 54실 리조트. 노천탕과 라운지, 뷔페 또는 샤부샤부 코스가 장점입니다.",best:"가이세키보다 식사 선택 폭과 자연 속 휴식을 원할 때",price:"중상",agoda:"Mori no Uta"},
   shiraito:{name:"유큐노야도 시라이토",jp:"悠久の宿 白糸",tag:"Agoda 공실 확인 · 반노천탕",intro:"소박한 전통 온천 여관. 원천 방류식 온천과 일본식 식사, 반노천탕을 즐길 수 있습니다. 지붕과 가림막이 있는 구조라 탁 트인 계곡 설경은 기대하기 어렵습니다.",best:"조용한 전통 감성과 합리적인 가격을 원할 때 · 설경 전망은 제한적",price:"중",agoda:"Yukyu no Yado Shiraito"},
+  milione:{name:"조잔케이 만세이카쿠 호텔 밀리오네",jp:"定山渓万世閣ホテルミリオーネ",tag:"균형 추천 · 노천탕",intro:"산과 정원을 바라보는 노천탕과 넓은 대욕장을 갖춘 대형 온천 호텔. 다다미 객실과 조·석식 뷔페가 실용적이며, 작은 전통 료칸보다는 규모가 큽니다.",best:"설경 온천과 식사, 가격의 균형을 중시할 때",price:"중",agoda:"Jozankei Manseikaku Hotel Milione"},
+  view:{name:"조잔케이 뷰 호텔",jp:"定山渓ビューホテル",tag:"설경 전망 · 대형 온천",intro:"16층 옥상 전망 노천탕과 지하 대욕장 노천탕이 강점. 계곡 전망을 즐기기 좋지만 가족 단위 손님이 많은 대형 리조트라 고즈넉함은 낮습니다. 옥상 노천탕은 남녀 교대 시간 확인 필요.",best:"설경 노천탕과 가격을 우선할 때 · 조용한 료칸 감성은 약함",price:"중",agoda:"Jozankei View Hotel"},
+  exclamation:{name:"엑스클라메이션 호텔",jp:"エクスクラメーションホテル",tag:"소규모 · 코스 석식",intro:"현대적인 소규모 온천 호텔. 산 전망 객실과 코스 석식, 라운지가 강점이며 인접 스이잔테이 대욕장도 이용할 수 있습니다. 예약 객실의 전용 노천탕은 확인되지 않았습니다.",best:"넓은 객실과 조용한 식사·온천 휴식 · 노천은 인접 료칸 이용 조건 확인",price:"중상",agoda:"Exclamation Hotel"},
   shikishima:{name:"시키시마 조잔케이 별저",jp:"敷島定山渓別邸",tag:"계곡 은신처 추천",intro:"도요히라강 계곡가의 조용한 숙소. 노천탕과 홋카이도산 소고기를 중심으로 한 일·양식 창작 가이세키가 매력입니다.",best:"작고 고즈넉한 료칸과 식사를 중시할 때",price:"중상",agoda:"Shikishima Jozankei Bettei"},
   suirei:{name:"이그제큐티브 스위트 스이레이",jp:"エグゼクティブスイート翠嶺",tag:"전망 · 현대식 럭셔리",intro:"조잔케이 뷰 호텔 내 33실 프리미엄 구역. 넓은 스위트와 전용 라운지, 일식 가이세키 또는 일본식 프렌치 코스. 독립 소형 료칸은 아닙니다.",best:"넓은 객실과 고층 설경 전망, 수준 높은 석식을 원할 때",price:"고가",agoda:"Executive Suite Suirei"},
 };
@@ -471,9 +483,15 @@ const ryokans: Record<
 type Availability = {price:string; detail:string};
 const jozankeiAvailability: Record<string, Partial<Record<RyokanKey,Availability>>> = {
   "2027-01-21":{
+    milione:{price:"₩359,828",detail:"일본식 객실 · 조·석식 · 잔여 1실"},
+    exclamation:{price:"₩740,764",detail:"웨스턴룸 60㎡ · 산 전망 · 조·석식(코스) · 잔여 5실"},
+    view:{price:"₩313,910",detail:"본관 다다미 8–10조 · 산 전망 · 조·석식 · 잔여 1실"},
     shiraito:{price:"₩435,385",detail:"다다미 10조(16㎡) · 조·석식 · 잔여 1실"},
   },
   "2027-01-22":{
+    milione:{price:"₩360,530",detail:"일본식 객실 · 조·석식 · 잔여 1실"},
+    exclamation:{price:"₩741,719",detail:"웨스턴룸 60㎡ · 산 전망 · 조·석식(코스) · 잔여 2실"},
+    view:{price:"₩314,494",detail:"본관 다다미 8–10조 · 산 전망 · 조·석식 · 잔여 1실"},
     shiraito:{price:"₩435,546",detail:"다다미 10조(16㎡) · 조·석식 · 잔여 1실"},
   },
 };
@@ -658,7 +676,7 @@ export default function Home() {
   const both = nights === 4;
   const ryokanIn = addDays(end, -1);
   const [region,setRegion] = useState<OnsenRegion>("jozankei");
-  const [regionSelection,setRegionSelection] = useState<Record<OnsenRegion,RyokanKey>>({noboribetsu:"takinoya",jozankei:"shiraito"});
+  const [regionSelection,setRegionSelection] = useState<Record<OnsenRegion,RyokanKey>>({noboribetsu:"takinoya",jozankei:"milione"});
   const availability = jozankeiAvailability[ryokanIn];
   const activeKeys = region === "jozankei" ? Object.keys(availability) as RyokanKey[] : regionKeys[region];
   const ryokan = activeKeys.includes(regionSelection[region]) ? regionSelection[region] : activeKeys[0];
@@ -802,7 +820,7 @@ export default function Home() {
             </div>
             <p>카드를 선택하면 DAY {nights} 일정에 바로 반영됩니다.</p>
           </div>
-          {region === "jozankei" && <div className="price-notice"><strong>12.21 Agoda 공실 확인 · {shortDate(ryokanIn)}–{shortDate(end)}</strong> 성인 3명 / 객실 1개 / 조·석식 포함. 설경 노천탕이 있는 숙소를 우선 조사했으나 현재 상세 예약 화면에서 판매 객실을 확인한 숙소만 표시합니다. 예약 시점에 가격·공실이 바뀔 수 있습니다.</div>}
+          {region === "jozankei" && <div className="price-notice"><strong>12.21 Agoda 공실 확인 · {shortDate(ryokanIn)}–{shortDate(end)} · {activeKeys.length}곳</strong> 성인 3명 / 객실 1개 / 조·석식 포함. 전통 료칸뿐 아니라 설경 노천탕이 있는 온천 호텔까지 확대해 실제 판매 객실을 확인했습니다. 예약 시점에 가격·공실이 바뀔 수 있습니다.</div>}
           <div className="ryokan-grid">
             {activeKeys.map((key) => {
               const r = ryokans[key];
@@ -859,7 +877,7 @@ export default function Home() {
             })}
           </div>
           <div className="price-notice">
-            {region === "jozankei" ? <><strong>요금 안내</strong> 2026년 12월 21일 아고다에서 확인한 조·석식 및 세금 포함 총액(성인 3명)입니다. 별도 현지 입욕세, 취소 규정, 할인 조건은 예약 화면에서 확인하세요. 시라이토의 개별 한국어 블로그 후기는 확인하지 못해 공식 숙소 안내만 연결했습니다.</> : <>
+            {region === "jozankei" ? <><strong>요금 안내</strong> 2026년 12월 21일 아고다에서 확인한 조·석식 및 세금 포함 총액(성인 3명)입니다. 별도 현지 입욕세, 취소 규정, 할인 조건은 예약 화면에서 확인하세요. 검증된 개별 한국어 블로그 후기가 없는 숙소는 공식 온천·숙소 안내를 연결했습니다.</> : <>
             <strong>요금 안내</strong> 조회 조건은 {shortDate(ryokanIn)}–{shortDate(end)}, 객실 1개, 성인
             3명입니다. 아고다는 로그인·객실 타입·식사·세금 포함 여부에 따라
             요금이 달라지며 현재 장기 예약 재고가 미노출될 수 있어, 숫자를
