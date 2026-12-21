@@ -37,9 +37,8 @@ import {
 } from "lucide-react";
 
 type PlanKey = "biei" | "otaru";
-type RyokanKey = "takinoya" | "noguchi" | "hanayura" | "takimotokan" | "suizantei" | "furukawa" | "shogetsu" | "chalet" | "yuraku" | "mori" | "shiraito" | "shikishima" | "suirei" | "milione" | "view" | "exclamation";
+type RyokanKey = "takinoya" | "noguchi" | "hanayura" | "takimotokan" | "suizantei" | "furukawa" | "shogetsu" | "chalet" | "yuraku" | "mori" | "shiraito" | "shikishima" | "suirei" | "milione" | "view" | "exclamation" | "hatagoya" | "mahoroba";
 type OnsenRegion = "noboribetsu" | "jozankei";
-const regionKeys: Record<OnsenRegion,RyokanKey[]> = {noboribetsu:["takinoya","noguchi","hanayura","takimotokan"],jozankei:["milione","exclamation","view","shiraito"]};
 const regionNames = {noboribetsu:"노보리베츠",jozankei:"조잔케이"};
 const ryokanOfficial: Partial<Record<RyokanKey,string>> = {
   suizantei:"https://jozankei.jp/kr/hotel/suizantei/",
@@ -57,6 +56,8 @@ const ryokanOfficial: Partial<Record<RyokanKey,string>> = {
 type RatingKey = "snow" | "quiet" | "onsen" | "room" | "food" | "access";
 
 const agodaProperties: Record<string, string> = {
+  "Hatagoya Jozankei Shoten":"https://www.agoda.com/ko-kr/hatagoya-jozankei-shoten/hotel/usu-gun-jp.html",
+  "Hotel Mahoroba":"https://www.agoda.com/ko-kr/hotel-mahoroba/hotel/noboribetsu-jp.html",
   "Yuraku Soan":"https://www.agoda.com/ko-kr/jozankei-yuraku-soan-kyoritsu-resort-h36834526/hotel/sapporo-jp.html",
   "Mori no Uta":"https://www.agoda.com/ko-kr/jozankei-tsuruga-resort-spa-mori-no-uta/hotel/sapporo-jp.html",
   "Yukyu no Yado Shiraito":"https://www.agoda.com/ko-kr/jozankei-onsen-yukyu-no-yado-shiraito-h93781389/hotel/sapporo-jp.html",
@@ -109,6 +110,8 @@ const agodaSearch = (
 ) =>
   `${agodaProperties[name]}?checkIn=${checkIn}&checkOut=${checkOut}&los=${daysBetween(checkIn, checkOut)}&rooms=1&adults=3&children=0`;
 const blogReviews: Record<string, string> = {
+  "하타고야 조잔케이 쇼텐":"https://www.trvlogue.com/ko/sapporo-jozankei-hatagoya-ryokan",
+  "호텔 마호로바":"https://www.trvlogue.com/ko/noboribetsu-mahoroba-review-2026",
   "조잔케이 유라쿠 소안":"https://travel.heejungkim.com/ko/jozankei-yuraku-soan/",
   "누쿠모리노 야도 후루카와": "https://blog.naver.com/uiland_travel/224431287820",
   "Takinoya Noboribetsu": "https://blog.naver.com/kiha16/224071595642",
@@ -249,7 +252,7 @@ const sharedDays = {
         "특급열차 약 1시간 15분 + 노보리베츠온천행 버스 약 15분",
       ],
       ["15:30–16:00", "료칸 체크인", "이후 외부 관광 없음"],
-      ["저녁", "설경 노천온천 · 가이세키", "온천 → 석식 → 휴식 → 다시 온천"],
+      ["저녁", "설경 노천온천 · 석식", "온천 → 석식 → 휴식 → 다시 온천"],
     ],
     details: {
       "삿포로 맥주박물관": {
@@ -396,6 +399,8 @@ const jozankeiDays = {
   },
 };
 const ratings: Record<RyokanKey, Record<RatingKey, number>> = {
+  hatagoya:{snow:4,quiet:4,onsen:4,room:3,food:4,access:4},
+  mahoroba:{snow:4,quiet:3,onsen:5,room:4,food:4,access:4},
   yuraku:{snow:5,quiet:4,onsen:5,room:5,food:5,access:4},
   mori:{snow:5,quiet:4,onsen:4,room:4,food:4,access:4},
   shiraito:{snow:4,quiet:5,onsen:4,room:3,food:4,access:4},
@@ -426,6 +431,8 @@ const ryokans: Record<
     agoda: string;
   }
 > = {
+  hatagoya:{name:"하타고야 조잔케이 쇼텐",jp:"旅籠屋 定山渓商店",tag:"가성비 · 산 전망 노천탕",intro:"산과 자연을 바라보는 야외 노천탕과 다다미 객실. 석식은 가이세키가 아닌 야키니쿠이며, 무료 송영버스는 사전 확인이 필요합니다.",best:"합리적인 가격에 온천 휴식 · 성인 3명에게 20㎡는 다소 좁을 수 있음",price:"중",agoda:"Hatagoya Jozankei Shoten"},
+  mahoroba:{name:"호텔 마호로바",jp:"ホテルまほろば",tag:"다양한 노천온천 · 금연 다다미",intro:"31가지 욕탕과 넓은 노천탕으로 유명한 대형 온천 호텔. 전통 다다미 객실, 다양한 식사 플랜이 특징이며 작은 료칸보다 활기찬 분위기입니다.",best:"여러 온천을 즐기고 넓은 일본식 객실에서 쉬고 싶을 때",price:"고가",agoda:"Hotel Mahoroba"},
   takinoya: {
     name: "온센쿄 타키노야",
     jp: "滝乃家",
@@ -441,7 +448,7 @@ const ryokans: Record<
     jp: "望楼NOGUCHI登別",
     tag: "모던 럭셔리",
     intro:
-      "성인 중심의 조용한 스위트형 숙소. 넓은 객실과 프라이버시, 현대적인 디자인을 선호할 때 강함.",
+      "성인 중심의 조용한 스위트형 숙소. 자연을 바라보는 공용 노천탕과 넓은 객실, 와요 가이세키가 강점입니다. 예약 플랜의 객실 온천은 전망 욕조이며 야외 전용 노천탕은 아닙니다.",
     best: "전통미보다 넓은 객실과 현대적 럭셔리를 원할 때",
     price: "고가",
     agoda: "Bourou Noguchi Noboribetsu",
@@ -480,19 +487,26 @@ const ryokans: Record<
   suirei:{name:"이그제큐티브 스위트 스이레이",jp:"エグゼクティブスイート翠嶺",tag:"전망 · 현대식 럭셔리",intro:"조잔케이 뷰 호텔 내 33실 프리미엄 구역. 넓은 스위트와 전용 라운지, 일식 가이세키 또는 일본식 프렌치 코스. 독립 소형 료칸은 아닙니다.",best:"넓은 객실과 고층 설경 전망, 수준 높은 석식을 원할 때",price:"고가",agoda:"Executive Suite Suirei"},
 };
 
-type Availability = {price:string; detail:string};
+type Availability = {price:string; detail:string; dinner:string};
 const jozankeiAvailability: Record<string, Partial<Record<RyokanKey,Availability>>> = {
   "2027-01-21":{
-    milione:{price:"₩359,828",detail:"일본식 객실 · 조·석식 · 잔여 1실"},
-    exclamation:{price:"₩740,764",detail:"웨스턴룸 60㎡ · 산 전망 · 조·석식(코스) · 잔여 5실"},
-    view:{price:"₩313,910",detail:"본관 다다미 8–10조 · 산 전망 · 조·석식 · 잔여 1실"},
-    shiraito:{price:"₩435,385",detail:"다다미 10조(16㎡) · 조·석식 · 잔여 1실"},
+    hatagoya:{price:"₩394,235",detail:"일본식 금연 객실 20㎡ · 요이불 4개 · 공용 욕실 · 조·석식 · 잔여 1실",dinner:"야키니쿠 석식"},
+    yuraku:{price:"₩1,314,686",detail:"다다미 콰드러플룸 49㎡ · 싱글 침대 4개 · 자연 전망 · 조·석식 · 잔여 1실",dinner:"가이세키 석식"},
   },
   "2027-01-22":{
-    milione:{price:"₩360,530",detail:"일본식 객실 · 조·석식 · 잔여 1실"},
-    exclamation:{price:"₩741,719",detail:"웨스턴룸 60㎡ · 산 전망 · 조·석식(코스) · 잔여 2실"},
-    view:{price:"₩314,494",detail:"본관 다다미 8–10조 · 산 전망 · 조·석식 · 잔여 1실"},
-    shiraito:{price:"₩435,546",detail:"다다미 10조(16㎡) · 조·석식 · 잔여 1실"},
+    hatagoya:{price:"₩394,970",detail:"일본식 금연 객실 20㎡ · 요이불 4개 · 공용 욕실 · 조·석식 · 잔여 1실",dinner:"야키니쿠 석식"},
+  },
+};
+const noboribetsuAvailability: typeof jozankeiAvailability = {
+  "2027-01-21":{
+    takimotokan:{price:"₩628,691",detail:"서관 스탠다드 일본식 26㎡ · 산 전망 · 조·석식 · 잔여 1실",dinner:"예약 플랜 석식"},
+    noguchi:{price:"₩1,255,547",detail:"럭셔리 금연 스위트 100㎡ · 산 전망 · 조·석식 · 무료 취소 플랜 · 잔여 1실",dinner:"와요 가이세키 석식"},
+    mahoroba:{price:"₩1,035,305",detail:"일본식 금연 콰드러플룸 34㎡ · 조·석식 · 잔여 5실 / 전용 노천탕 스위트 ₩1,877,364 (1실)",dinner:"예약 플랜 석식"},
+  },
+  "2027-01-22":{
+    takimotokan:{price:"₩639,796",detail:"서관 스탠다드 일본식 26㎡ · 산 전망 · 조·석식 · 잔여 1실",dinner:"예약 플랜 석식"},
+    noguchi:{price:"₩1,172,734",detail:"일본·서양식 럭셔리 스위트 100㎡ · 산 전망 온천 욕조 · 흡연 가능 객실 · 조·석식 · 잔여 1실",dinner:"와요 가이세키 석식"},
+    mahoroba:{price:"₩1,005,619",detail:"일본식 금연 콰드러플룸 34㎡ · 조·석식 · 잔여 5실 / 전용 노천탕 스위트 ₩1,872,462 (1실)",dinner:"예약 플랜 석식"},
   },
 };
 
@@ -676,12 +690,15 @@ export default function Home() {
   const both = nights === 4;
   const ryokanIn = addDays(end, -1);
   const [region,setRegion] = useState<OnsenRegion>("jozankei");
-  const [regionSelection,setRegionSelection] = useState<Record<OnsenRegion,RyokanKey>>({noboribetsu:"takinoya",jozankei:"milione"});
-  const availability = jozankeiAvailability[ryokanIn];
-  const activeKeys = region === "jozankei" ? Object.keys(availability) as RyokanKey[] : regionKeys[region];
+  const [regionSelection,setRegionSelection] = useState<Record<OnsenRegion,RyokanKey>>({noboribetsu:"takimotokan",jozankei:"hatagoya"});
+  const availability = (region === "jozankei" ? jozankeiAvailability : noboribetsuAvailability)[ryokanIn];
+  const activeKeys = Object.keys(availability) as RyokanKey[];
   const ryokan = activeKeys.includes(regionSelection[region]) ? regionSelection[region] : activeKeys[0];
   const setRyokan = (key:RyokanKey) => setRegionSelection(prev=>({...prev,[region]:key}));
-  const itinerary = [sharedDays.day1, day2[plan], ...(both ? [day2[plan === "biei" ? "otaru" : "biei"]] : []), ...(region === "jozankei" ? [jozankeiDays.arrival,jozankeiDays.departure] : [sharedDays.day3, sharedDays.day4])]
+  const arrival = region === "jozankei" ? jozankeiDays.arrival : sharedDays.day3;
+  const chosen = ryokans[ryokan];
+  const selectedArrival = {...arrival, blocks:arrival.blocks.map(b=>b[1]==="료칸 체크인" ? [b[0],b[1],`${chosen.name} · ${availability[ryokan]?.price} · ${availability[ryokan]?.dinner}`] : b), details:{...arrival.details,"료칸 체크인":{description:`${chosen.intro} ${availability[ryokan]?.detail}`,map:googleMap(chosen.agoda),review:naverReview(chosen.name)}}};
+  const itinerary = [sharedDays.day1, day2[plan], ...(both ? [day2[plan === "biei" ? "otaru" : "biei"]] : []), ...(region === "jozankei" ? [selectedArrival,jozankeiDays.departure] : [selectedArrival, sharedDays.day4])]
     .map((day, i) => ({...day, date: dateLabel(addDays(start,i)), number: i+1}));
   const changeStart = (date: string) => { setStart(date); if (date === dates[1]) setEnd(dates[4]); };
   const changeEnd = (date: string) => { setEnd(date); if (date === dates[3]) setStart(dates[0]); };
@@ -820,11 +837,11 @@ export default function Home() {
             </div>
             <p>카드를 선택하면 DAY {nights} 일정에 바로 반영됩니다.</p>
           </div>
-          {region === "jozankei" && <div className="price-notice"><strong>12.21 Agoda 공실 확인 · {shortDate(ryokanIn)}–{shortDate(end)} · {activeKeys.length}곳</strong> 성인 3명 / 객실 1개 / 조·석식 포함. 전통 료칸뿐 아니라 설경 노천탕이 있는 온천 호텔까지 확대해 실제 판매 객실을 확인했습니다. 예약 시점에 가격·공실이 바뀔 수 있습니다.</div>}
+          <div className="price-notice"><strong>12.21 Agoda 공실 확인 · {shortDate(ryokanIn)}–{shortDate(end)} · {activeKeys.length}곳</strong> 성인 3명 / 객실 1개 / 조·석식 포함. 한국어 개인 숙박 후기와 야외 노천탕이 있는 숙소 중 해당 날짜에 판매 객실을 확인한 곳만 표시합니다. 예약 시점에 가격·공실이 바뀔 수 있습니다.</div>
           <div className="ryokan-grid">
             {activeKeys.map((key) => {
               const r = ryokans[key];
-              const available = region === "jozankei" ? availability[key] : undefined;
+              const available = availability[key];
               return (
                 <Card
                   key={key}
@@ -877,11 +894,7 @@ export default function Home() {
             })}
           </div>
           <div className="price-notice">
-            {region === "jozankei" ? <><strong>요금 안내</strong> 2026년 12월 21일 아고다에서 확인한 조·석식 및 세금 포함 총액(성인 3명)입니다. 별도 현지 입욕세, 취소 규정, 할인 조건은 예약 화면에서 확인하세요. 검증된 개별 한국어 블로그 후기가 없는 숙소는 공식 온천·숙소 안내를 연결했습니다.</> : <>
-            <strong>요금 안내</strong> 조회 조건은 {shortDate(ryokanIn)}–{shortDate(end)}, 객실 1개, 성인
-            3명입니다. 아고다는 로그인·객실 타입·식사·세금 포함 여부에 따라
-            요금이 달라지며 현재 장기 예약 재고가 미노출될 수 있어, 숫자를
-            고정하지 않고 해당 숙소의 실시간 확인 링크를 연결합니다. 날짜와 인원은 예약 화면에서 다시 확인하세요.</>}
+            <strong>요금 안내</strong> 2026년 12월 21일 아고다에서 확인한 조·석식 포함 성인 3명 1박 총액(표시 세금·수수료 포함)입니다. 별도 현지 숙박세·입욕세, 취소 규정, 할인 조건은 예약 화면에서 확인하세요. 실제 예약을 보장하지 않습니다.
           </div>
         </div>
       </section>
@@ -1108,7 +1121,7 @@ export default function Home() {
       <section className="wrap references">
         <p className="eyebrow">PLACES & REVIEWS</p>
         <h2>장소별 참고 링크</h2>
-        <p className="subtle">한국 블로그 후기는 개별 글로 연결됩니다. 새 조잔케이 후보 중 개별 후기를 확인하지 못한 숙소는 공식 숙소 안내를 연결했습니다.</p>
+        <p className="subtle">한국 블로그 후기는 개별 글로 연결됩니다. 료칸의 실제 숙박 후기는 각 카드와 타임라인의 체크인 항목에서 확인할 수 있습니다.</p>
         <div className="reference-grid">
           {[
             [
