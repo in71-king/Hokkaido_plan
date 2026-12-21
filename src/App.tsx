@@ -37,7 +37,7 @@ import {
 } from "lucide-react";
 
 type PlanKey = "biei" | "otaru";
-type RyokanKey = "takinoya" | "noguchi" | "hanayura" | "takimotokan" | "suizantei" | "furukawa" | "shogetsu" | "chalet" | "yuraku" | "mori" | "shiraito" | "shikishima" | "suirei" | "milione" | "view" | "exclamation" | "hatagoya" | "mahoroba";
+type RyokanKey = "takinoya" | "noguchi" | "hanayura" | "takimotokan" | "suizantei" | "furukawa" | "shogetsu" | "chalet" | "yuraku" | "mori" | "shiraito" | "shikishima" | "suirei" | "milione" | "view" | "exclamation" | "hatagoya" | "mahoroba" | "sekisuitei";
 type OnsenRegion = "noboribetsu" | "jozankei";
 const regionNames = {noboribetsu:"노보리베츠",jozankei:"조잔케이"};
 const ryokanOfficial: Partial<Record<RyokanKey,string>> = {
@@ -56,6 +56,7 @@ const ryokanOfficial: Partial<Record<RyokanKey,string>> = {
 type RatingKey = "snow" | "quiet" | "onsen" | "room" | "food" | "access";
 
 const agodaProperties: Record<string, string> = {
+  "Noboribetsu Sekisuitei":"https://www.agoda.com/ko-kr/noboribetsu-sekisuitei/hotel/noboribetsu-jp.html",
   "Hatagoya Jozankei Shoten":"https://www.agoda.com/ko-kr/hatagoya-jozankei-shoten/hotel/usu-gun-jp.html",
   "Hotel Mahoroba":"https://www.agoda.com/ko-kr/hotel-mahoroba/hotel/noboribetsu-jp.html",
   "Yuraku Soan":"https://www.agoda.com/ko-kr/jozankei-yuraku-soan-kyoritsu-resort-h36834526/hotel/sapporo-jp.html",
@@ -111,18 +112,21 @@ const agodaSearch = (
   `${agodaProperties[name]}?checkIn=${checkIn}&checkOut=${checkOut}&los=${daysBetween(checkIn, checkOut)}&rooms=1&adults=3&children=0`;
 const blogReviews: Record<string, string> = {
   "하타고야 조잔케이 쇼텐":"https://www.trvlogue.com/ko/sapporo-jozankei-hatagoya-ryokan",
-  "호텔 마호로바":"https://www.trvlogue.com/ko/noboribetsu-mahoroba-review-2026",
+  "호텔 마호로바":"https://blog.naver.com/flojiny_se/224435046417",
+  "노보리베츠 세키스이테이 (석수정)":"https://blog.naver.com/35_yed/224142146589",
+  "조잔케이 만세이카쿠 호텔 밀리오네":"https://blog.naver.com/goldmonji2/224150552881",
+  "조잔케이 뷰 호텔":"https://blog.naver.com/bigkingcat/224509235784",
   "조잔케이 유라쿠 소안":"https://travel.heejungkim.com/ko/jozankei-yuraku-soan/",
   "누쿠모리노 야도 후루카와": "https://blog.naver.com/uiland_travel/224431287820",
   "Takinoya Noboribetsu": "https://blog.naver.com/kiha16/224071595642",
   "Bourou Noguchi Noboribetsu":
-    "https://blog.naver.com/key_collector/224335015552",
+    "https://blog.naver.com/po718/224272402738",
   "Ryotei Hanayura": "https://blog.naver.com/heartseon/224372519496",
-  "Dai-ichi Takimotokan": "https://blog.naver.com/hug387/224364348140",
+  "Dai-ichi Takimotokan": "https://blog.naver.com/tourchun80/224516920489",
   "온센쿄 타키노야": "https://blog.naver.com/kiha16/224071595642",
-  "보로 노구치 노보리베츠": "https://blog.naver.com/key_collector/224335015552",
+  "보로 노구치 노보리베츠": "https://blog.naver.com/po718/224272402738",
   "료테이 하나유라": "https://blog.naver.com/heartseon/224372519496",
-  "다이이치 타키모토칸": "https://blog.naver.com/hug387/224364348140",
+  "다이이치 타키모토칸": "https://blog.naver.com/tourchun80/224516920489",
   "JR Tower Hotel Nikko Sapporo":
     "https://blog.naver.com/hong010827/224368653114",
   "Solaria Nishitetsu Hotel Sapporo":
@@ -399,6 +403,7 @@ const jozankeiDays = {
   },
 };
 const ratings: Record<RyokanKey, Record<RatingKey, number>> = {
+  sekisuitei:{snow:5,quiet:3,onsen:4,room:3,food:4,access:3},
   hatagoya:{snow:4,quiet:4,onsen:4,room:3,food:4,access:4},
   mahoroba:{snow:4,quiet:3,onsen:5,room:4,food:4,access:4},
   yuraku:{snow:5,quiet:4,onsen:5,room:5,food:5,access:4},
@@ -431,8 +436,9 @@ const ryokans: Record<
     agoda: string;
   }
 > = {
+  sekisuitei:{name:"노보리베츠 세키스이테이 (석수정)",jp:"登別 石水亭",tag:"숲 설경 · 가성비 추천",intro:"7층 전망 노천탕에서 눈 덮인 숲을 감상할 수 있는 온천 호텔. 2026년 1월 실제 숙박 후기에서 눈 덮인 나무와 다람쥐를 보며 온천을 즐긴 경험을 확인했습니다. 조·석식 뷔페와 일본식 객실이 실용적입니다.",best:"설경 노천탕과 합리적인 가격을 우선할 때 · 지옥계곡과는 다소 떨어져 있고 일부 객실은 흡연 가능",price:"중",agoda:"Noboribetsu Sekisuitei"},
   hatagoya:{name:"하타고야 조잔케이 쇼텐",jp:"旅籠屋 定山渓商店",tag:"가성비 · 산 전망 노천탕",intro:"산과 자연을 바라보는 야외 노천탕과 다다미 객실. 석식은 가이세키가 아닌 야키니쿠이며, 무료 송영버스는 사전 확인이 필요합니다.",best:"합리적인 가격에 온천 휴식 · 성인 3명에게 20㎡는 다소 좁을 수 있음",price:"중",agoda:"Hatagoya Jozankei Shoten"},
-  mahoroba:{name:"호텔 마호로바",jp:"ホテルまほろば",tag:"다양한 노천온천 · 금연 다다미",intro:"31가지 욕탕과 넓은 노천탕으로 유명한 대형 온천 호텔. 전통 다다미 객실, 다양한 식사 플랜이 특징이며 작은 료칸보다 활기찬 분위기입니다.",best:"여러 온천을 즐기고 넓은 일본식 객실에서 쉬고 싶을 때",price:"고가",agoda:"Hotel Mahoroba"},
+  mahoroba:{name:"호텔 마호로바",jp:"ホテルまほろば",tag:"다양한 노천온천 · 금연 다다미",intro:"31가지 욕탕과 넓은 노천탕을 갖춘 대형 온천 호텔. 실제 겨울 숙박 후기에서는 지하 2층 노천탕의 개방감과 설경을 높게 평가했습니다. 남녀 교대 시간에 따라 이용 가능한 층이 달라집니다.",best:"여러 온천을 즐기고 넓은 일본식 객실에서 쉬고 싶을 때",price:"고가",agoda:"Hotel Mahoroba"},
   takinoya: {
     name: "온센쿄 타키노야",
     jp: "滝乃家",
@@ -448,7 +454,7 @@ const ryokans: Record<
     jp: "望楼NOGUCHI登別",
     tag: "모던 럭셔리",
     intro:
-      "성인 중심의 조용한 스위트형 숙소. 자연을 바라보는 공용 노천탕과 넓은 객실, 와요 가이세키가 강점입니다. 예약 플랜의 객실 온천은 전망 욕조이며 야외 전용 노천탕은 아닙니다.",
+      "성인 중심의 조용한 스위트형 숙소. 공용 야외 노천탕과 넓은 객실, 와요 가이세키가 강점입니다. 2026년 2월 숙박 후기에서 겨울 공용 노천탕 이용과 객실 욕조의 설산 전망을 확인했습니다. 객실 온천은 창을 열 수 있는 전망 욕조이며 야외 전용 노천탕은 아닙니다.",
     best: "전통미보다 넓은 객실과 현대적 럭셔리를 원할 때",
     price: "고가",
     agoda: "Bourou Noguchi Noboribetsu",
@@ -468,7 +474,7 @@ const ryokans: Record<
     jp: "第一滝本館",
     tag: "온천 집중형",
     intro:
-      "지옥계곡 바로 앞 대형 온천 호텔. 다양한 온천수와 거대한 대욕장이 강점이며, 고즈넉함은 상대적으로 약함.",
+      "지옥계곡 바로 앞 대형 온천 호텔. 다양한 온천수와 거대한 대욕장이 강점입니다. 2026년 12월 실제 숙박 후기에서 눈 내리는 노천탕과 사슴을 본 경험을 확인했습니다. 고즈넉함은 상대적으로 약합니다.",
     best: "숙소의 정적보다 온천 종류와 지옥계곡 접근성이 중요할 때",
     price: "중",
     agoda: "Dai-ichi Takimotokan",
@@ -480,8 +486,8 @@ const ryokans: Record<
   yuraku:{name:"조잔케이 유라쿠 소안",jp:"定山渓 ゆらく草庵",tag:"전용 온천 추천",intro:"전 객실 천연온천 욕조, 다다미 복도, 노천탕과 무료 대절탕 4곳. 현대적인 일본 료칸에서 설경과 식사를 즐기기 좋습니다.",best:"가족 3명이 넓은 트리플 객실과 온천을 함께 즐길 때",price:"고가",agoda:"Yuraku Soan"},
   mori:{name:"츠루가 리조트 모리노우타",jp:"定山渓鶴雅リゾートスパ 森の謌",tag:"숲속 휴양",intro:"숲을 주제로 한 54실 리조트. 노천탕과 라운지, 뷔페 또는 샤부샤부 코스가 장점입니다.",best:"가이세키보다 식사 선택 폭과 자연 속 휴식을 원할 때",price:"중상",agoda:"Mori no Uta"},
   shiraito:{name:"유큐노야도 시라이토",jp:"悠久の宿 白糸",tag:"Agoda 공실 확인 · 반노천탕",intro:"소박한 전통 온천 여관. 원천 방류식 온천과 일본식 식사, 반노천탕을 즐길 수 있습니다. 지붕과 가림막이 있는 구조라 탁 트인 계곡 설경은 기대하기 어렵습니다.",best:"조용한 전통 감성과 합리적인 가격을 원할 때 · 설경 전망은 제한적",price:"중",agoda:"Yukyu no Yado Shiraito"},
-  milione:{name:"조잔케이 만세이카쿠 호텔 밀리오네",jp:"定山渓万世閣ホテルミリオーネ",tag:"균형 추천 · 노천탕",intro:"산과 정원을 바라보는 노천탕과 넓은 대욕장을 갖춘 대형 온천 호텔. 다다미 객실과 조·석식 뷔페가 실용적이며, 작은 전통 료칸보다는 규모가 큽니다.",best:"설경 온천과 식사, 가격의 균형을 중시할 때",price:"중",agoda:"Jozankei Manseikaku Hotel Milione"},
-  view:{name:"조잔케이 뷰 호텔",jp:"定山渓ビューホテル",tag:"설경 전망 · 대형 온천",intro:"16층 옥상 전망 노천탕과 지하 대욕장 노천탕이 강점. 계곡 전망을 즐기기 좋지만 가족 단위 손님이 많은 대형 리조트라 고즈넉함은 낮습니다. 옥상 노천탕은 남녀 교대 시간 확인 필요.",best:"설경 노천탕과 가격을 우선할 때 · 조용한 료칸 감성은 약함",price:"중",agoda:"Jozankei View Hotel"},
+  milione:{name:"조잔케이 만세이카쿠 호텔 밀리오네",jp:"定山渓万世閣ホテルミリオーネ",tag:"균형 추천 · 노천탕",intro:"산과 정원을 바라보는 노천탕과 넓은 대욕장을 갖춘 대형 온천 호텔. 2026년 1월 한국인 숙박 후기에서 겨울 노천탕과 다다미 객실, 뷔페 경험을 확인했습니다.",best:"설경 온천과 식사, 가격의 균형을 중시할 때",price:"중",agoda:"Jozankei Manseikaku Hotel Milione"},
+  view:{name:"조잔케이 뷰 호텔",jp:"定山渓ビューホテル",tag:"설경 전망 · 대형 온천",intro:"16층 옥상 전망 노천탕과 지하 대욕장 노천탕이 강점. 2026년 12월 한국어 숙박 후기에서 겨울 노천탕 경험을 확인했습니다. 가족 단위 손님이 많은 대형 리조트이며 옥상 노천탕은 남녀 교대 시간 확인이 필요합니다.",best:"설경 노천탕과 가격을 우선할 때 · 조용한 료칸 감성은 약함",price:"중",agoda:"Jozankei View Hotel"},
   exclamation:{name:"엑스클라메이션 호텔",jp:"エクスクラメーションホテル",tag:"소규모 · 코스 석식",intro:"현대적인 소규모 온천 호텔. 산 전망 객실과 코스 석식, 라운지가 강점이며 인접 스이잔테이 대욕장도 이용할 수 있습니다. 예약 객실의 전용 노천탕은 확인되지 않았습니다.",best:"넓은 객실과 조용한 식사·온천 휴식 · 노천은 인접 료칸 이용 조건 확인",price:"중상",agoda:"Exclamation Hotel"},
   shikishima:{name:"시키시마 조잔케이 별저",jp:"敷島定山渓別邸",tag:"계곡 은신처 추천",intro:"도요히라강 계곡가의 조용한 숙소. 노천탕과 홋카이도산 소고기를 중심으로 한 일·양식 창작 가이세키가 매력입니다.",best:"작고 고즈넉한 료칸과 식사를 중시할 때",price:"중상",agoda:"Shikishima Jozankei Bettei"},
   suirei:{name:"이그제큐티브 스위트 스이레이",jp:"エグゼクティブスイート翠嶺",tag:"전망 · 현대식 럭셔리",intro:"조잔케이 뷰 호텔 내 33실 프리미엄 구역. 넓은 스위트와 전용 라운지, 일식 가이세키 또는 일본식 프렌치 코스. 독립 소형 료칸은 아닙니다.",best:"넓은 객실과 고층 설경 전망, 수준 높은 석식을 원할 때",price:"고가",agoda:"Executive Suite Suirei"},
@@ -492,21 +498,27 @@ const jozankeiAvailability: Record<string, Partial<Record<RyokanKey,Availability
   "2027-01-21":{
     hatagoya:{price:"₩394,235",detail:"일본식 금연 객실 20㎡ · 요이불 4개 · 공용 욕실 · 조·석식 · 잔여 1실",dinner:"야키니쿠 석식"},
     yuraku:{price:"₩1,314,686",detail:"다다미 콰드러플룸 49㎡ · 싱글 침대 4개 · 자연 전망 · 조·석식 · 잔여 1실",dinner:"가이세키 석식"},
+    milione:{price:"₩359,828",detail:"일본식 객실 · 성인 3명 · 조·석식 뷔페 · 잔여 1실",dinner:"뷔페 석식"},
+    view:{price:"₩303,052",detail:"일본식 금연 객실 35㎡ · 요이불 5개 · 자연 전망 · 조·석식 뷔페 · 예약 가능",dinner:"뷔페 석식"},
   },
   "2027-01-22":{
     hatagoya:{price:"₩394,970",detail:"일본식 금연 객실 20㎡ · 요이불 4개 · 공용 욕실 · 조·석식 · 잔여 1실",dinner:"야키니쿠 석식"},
+    milione:{price:"₩360,530",detail:"일본식 객실 · 성인 3명 · 조·석식 뷔페 · 잔여 1실",dinner:"뷔페 석식"},
+    view:{price:"₩303,604",detail:"일본식 금연 객실 35㎡ · 요이불 5개 · 자연 전망 · 조·석식 뷔페 · 예약 가능",dinner:"뷔페 석식"},
   },
 };
 const noboribetsuAvailability: typeof jozankeiAvailability = {
   "2027-01-21":{
     takimotokan:{price:"₩628,691",detail:"서관 스탠다드 일본식 26㎡ · 산 전망 · 조·석식 · 잔여 1실",dinner:"예약 플랜 석식"},
-    noguchi:{price:"₩1,255,547",detail:"럭셔리 금연 스위트 100㎡ · 산 전망 · 조·석식 · 무료 취소 플랜 · 잔여 1실",dinner:"와요 가이세키 석식"},
+    noguchi:{price:"₩1,255,547",detail:"럭셔리 금연 스위트 100㎡ · 산 전망 · 조·석식 · 무료 취소 플랜 · 잔여 1실 / 흡연 가능 스위트 ₩1,135,431 (1실)",dinner:"와요 가이세키 석식"},
     mahoroba:{price:"₩1,035,305",detail:"일본식 금연 콰드러플룸 34㎡ · 조·석식 · 잔여 5실 / 전용 노천탕 스위트 ₩1,877,364 (1실)",dinner:"예약 플랜 석식"},
+    sekisuitei:{price:"₩371,128",detail:"일본식 객실 · 성인 3명 · 조·석식 · 무료 취소 플랜 · 잔여 1실",dinner:"예약 플랜 석식"},
   },
   "2027-01-22":{
     takimotokan:{price:"₩639,796",detail:"서관 스탠다드 일본식 26㎡ · 산 전망 · 조·석식 · 잔여 1실",dinner:"예약 플랜 석식"},
     noguchi:{price:"₩1,172,734",detail:"일본·서양식 럭셔리 스위트 100㎡ · 산 전망 온천 욕조 · 흡연 가능 객실 · 조·석식 · 잔여 1실",dinner:"와요 가이세키 석식"},
     mahoroba:{price:"₩1,005,619",detail:"일본식 금연 콰드러플룸 34㎡ · 조·석식 · 잔여 5실 / 전용 노천탕 스위트 ₩1,872,462 (1실)",dinner:"예약 플랜 석식"},
+    sekisuitei:{price:"₩294,882",detail:"일본식 흡연 가능 객실 17㎡ · 요이불 4개 · 조·석식 · 무료 취소 플랜 · 잔여 1실",dinner:"예약 플랜 석식"},
   },
 };
 
@@ -689,7 +701,7 @@ export default function Home() {
   const nights = daysBetween(start, end);
   const both = nights === 4;
   const ryokanIn = addDays(end, -1);
-  const [region,setRegion] = useState<OnsenRegion>("jozankei");
+  const [region,setRegion] = useState<OnsenRegion>("noboribetsu");
   const [regionSelection,setRegionSelection] = useState<Record<OnsenRegion,RyokanKey>>({noboribetsu:"takimotokan",jozankei:"hatagoya"});
   const availability = (region === "jozankei" ? jozankeiAvailability : noboribetsuAvailability)[ryokanIn];
   const activeKeys = Object.keys(availability) as RyokanKey[];
